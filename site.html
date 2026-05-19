@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>PVK — Freelance Web Developer</title>
+
+<meta name="description" content="PVK builds premium modern websites focused on trust, responsiveness, and business growth." />
+
+<meta property="og:title" content="PVK — Premium Freelance Web Developer" />
+<meta property="og:description" content="Modern websites designed for businesses, brands, and creators." />
+<meta property="og:image" content="public/preview.png" />
+<meta property="og:type" content="website" />
+
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#050505;
+  --card:#0f0f0f;
+  --text:#f5f5f5;
+  --muted:#9a9a9a;
+  --gold:#d4af37;
+  --border:#1d1d1d;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* GRID BACKGROUND */
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  opacity:.04;
+  z-index:-3;
+}
+
+/* NOISE */
+
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:.05;
+  pointer-events:none;
+  z-index:-2;
+}
+
+.container{
+  width:90%;
+  max-width:1250px;
+  margin:auto;
+}
+
+section{
+  padding:120px 0;
+  scroll-margin-top:100px;
+}
+
+a{
+  text-decoration:none;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(5,5,5,.7);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.nav-inner{
+  height:80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:1.15rem;
+  font-weight:800;
+  color:white;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  letter-spacing:-0.02em;
+}
+
+.logo-icon{
+  width:42px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  background:rgba(212,175,55,.06);
+  border:1px solid rgba(212,175,55,.14);
+  overflow:hidden;
+  transition:.35s ease;
+}
+
+.logo-icon svg{
+  width:26px;
+  height:26px;
+  fill:var(--gold);
+  opacity:.92;
+  transition:.35s ease;
+}
+
+.logo:hover .logo-icon{
+  transform:translateY(-2px);
+  border-color:rgba(212,175,55,.28);
+  box-shadow:
+    0 10px 25px rgba(212,175,55,.12);
+}
+
+.logo:hover .logo-icon svg{
+  opacity:1;
+}
+
+.logo span{
+  color:var(--gold);
+}
+
+.nav-links{
+  display:flex;
+  gap:28px;
+}
+
+.nav-links a{
+  color:#c9c9c9;
+  transition:.3s;
+  font-size:.95rem;
+}
+
+.nav-links a:hover{
+  color:white;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle, rgba(212,175,55,.18), transparent 70%);
+  top:-200px;
+  left:-100px;
+  z-index:-1;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:60px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid rgba(212,175,55,.3);
+  background:rgba(212,175,55,.06);
+  color:#e8d28d;
+  padding:10px 18px;
+  border-radius:999px;
+  margin-bottom:35px;
+  font-size:.82rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.badge-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#67ff87;
+  box-shadow:0 0 10px #67ff87;
+}
+
+.hero h1{
+  font-size:clamp(3.4rem,8vw,6.2rem);
+  line-height:.95;
+  font-weight:800;
+  letter-spacing:-.05em;
+}
+
+.hero h1 span{
+  color:var(--gold);
+}
+
+.hero p{
+  margin-top:30px;
+  max-width:650px;
+  color:#b7b7b7;
+  font-size:1.08rem;
+  line-height:1.8;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:15px 26px;
+  border-radius:14px;
+  font-weight:600;
+  transition:.35s;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#f2d572,#d4af37);
+  color:black;
+  box-shadow:
+    0 10px 30px rgba(212,175,55,.25),
+    inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:
+    0 18px 40px rgba(212,175,55,.35);
+}
+
+.btn-secondary{
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);
+  color:white;
+  backdrop-filter:blur(10px);
+}
+
+.btn-secondary:hover{
+  background:rgba(255,255,255,.06);
+  transform:translateY(-3px);
+}
+
+.gold-glow{
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle, rgba(212,175,55,.18), transparent 70%);
+  filter:blur(80px);
+  pointer-events:none;
+  z-index:-1;
+}
+
+.section-glow{
+  position:absolute;
+  inset:auto;
+  width:380px;
+  height:380px;
+  background:radial-gradient(circle, rgba(212,175,55,.10), transparent 70%);
+  filter:blur(70px);
+  pointer-events:none;
+  z-index:-1;
+}
+
+.floating-particle{
+  position:fixed;
+  border-radius:50%;
+  border:1px solid rgba(212,175,55,.35);
+  pointer-events:none;
+  z-index:-1;
+}
+
+.p1{
+  width:18px;
+  height:18px;
+  top:12%;
+  left:8%;
+  animation:floatParticle 8s ease-in-out infinite;
+}
+
+.p2{
+  width:40px;
+  height:40px;
+  bottom:15%;
+  right:10%;
+  animation:floatParticle 10s ease-in-out infinite;
+}
+
+.p3{
+  width:8px;
+  height:8px;
+  top:50%;
+  left:20%;
+  background:rgba(212,175,55,.8);
+  animation:floatParticle 7s ease-in-out infinite;
+}
+
+@keyframes floatParticle{
+  0%{ transform:translateY(0px); }
+  50%{ transform:translateY(-20px); }
+  100%{ transform:translateY(0px); }
+}
+
+/* HERO MOCKUP */
+
+.mockup-wrap{
+  position:relative;
+  perspective:1500px;
+}
+
+.mockup-glow{
+  position:absolute;
+  inset:auto;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle, rgba(212,175,55,.18), transparent 70%);
+  filter:blur(50px);
+  z-index:-1;
+}
+
+.mockup{
+  width:100%;
+  aspect-ratio:16/10;
+  background:#090909;
+  border:1px solid rgba(212,175,55,.2);
+  border-radius:28px;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  transform:rotateY(-25deg) rotateX(15deg);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,.7),
+    0 0 0 1px rgba(255,255,255,.03) inset;
+  position:relative;
+}
+
+.mockup::before{
+  content:'';
+  position:absolute;
+  top:-20%;
+  left:-40%;
+  width:60%;
+  height:140%;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.06),
+    transparent
+  );
+  transform:rotate(12deg);
+  pointer-events:none;
+}
+
+.mockup-top{
+  height:42px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  display:flex;
+  align-items:center;
+  padding:0 18px;
+  gap:8px;
+}
+
+.mockup-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#2b2b2b;
+}
+
+.mockup-preview{
+  width:100%;
+  height:calc(100% - 42px);
+  overflow:hidden;
+  position:relative;
+}
+
+.mockup-preview::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.45),
+    transparent 35%
+  );
+}
+
+.mockup-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.02);
+}
+
+/* SECTION */
+
+.section-title{
+  font-size:2.8rem;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.section-sub{
+  color:#a4a4a4;
+  max-width:700px;
+  line-height:1.8;
+}
+
+/* ABOUT */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.about-image{
+  position:relative;
+}
+
+.about-image::before{
+  content:'';
+  position:absolute;
+  inset:-20px;
+  background:radial-gradient(circle, rgba(212,175,55,.14), transparent 70%);
+  z-index:-1;
+}
+.about-image img{
+  width:100%;
+  border-radius:24px;
+  filter:grayscale(100%);
+  border:1px solid rgba(255,255,255,.08);
+  transition: .6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.about-image:hover img{
+  filter:grayscale(0%);
+  transform: scale(1.02);
+  border-color: rgba(212,175,55,.4);
+}
+
+.nav-progress{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gold);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.nav-cta-wrap{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-socials{
+  display: flex;
+  gap: 15px;
+}
+
+.nav-socials a{
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.nav-socials a:hover{
+  color: var(--gold);
+}
+
+@media(max-width:980px){
+  .nav-cta-wrap { display: none; }
+}
+
+/* SERVICES */
+.about-content p{
+  color:#b0b0b0;
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+/* SERVICES */
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  margin-top:50px;
+}
+
+.service-card{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:24px;
+  padding:32px;
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+
+.service-card:hover{
+  transform:translateY(-10px);
+  border-color:rgba(212,175,55,.25);
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.45),
+    0 0 30px rgba(212,175,55,.08);
+}
+
+.service-icon{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(212,175,55,.08);
+  border:1px solid rgba(212,175,55,.18);
+  color:var(--gold);
+  margin-bottom:24px;
+}
+
+.service-card::before{
+  content:'';
+  position:absolute;
+  width:180px;
+  height:180px;
+  background:radial-gradient(circle, rgba(212,175,55,.08), transparent 70%);
+  top:-50px;
+  right:-50px;
+}
+
+.service-card h3{
+  font-size:1.25rem;
+  margin-bottom:16px;
+}
+
+.service-card p{
+  color:#ababab;
+  line-height:1.8;
+}
+
+/* PROJECTS */
+
+.projects-grid{
+  display:grid;
+  gap:40px;
+  margin-top:60px;
+}
+
+.project{
+  background:#0c0c0c;
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:28px;
+  overflow:hidden;
+}
+
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:40px;
+  margin-top:80px;
+  position:relative;
+}
+
+.process-line{
+  width:100%;
+  height:1px;
+  background:linear-gradient(to right, transparent, rgba(212,175,55,.3), transparent);
+  margin-top:60px;
+}
+
+.process-step{
+  text-align:center;
+  position:relative;
+}
+
+.step-number{
+  width:74px;
+  height:74px;
+  border-radius:50%;
+  border:1px solid rgba(212,175,55,.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 25px;
+  color:var(--gold);
+  font-weight:700;
+  background:#090909;
+}
+
+.process-step h3{
+  margin-bottom:15px;
+}
+
+.process-step p{
+  color:#9f9f9f;
+  line-height:1.8;
+}
+
+.developer-box{
+  max-width:700px;
+  margin:0 auto;
+  text-align:center;
+  padding:80px 50px;
+  border-radius:32px;
+  background:linear-gradient(
+    135deg,
+    rgba(212,175,55,.08),
+    rgba(255,255,255,.02)
+  );
+  border:1px solid rgba(212,175,55,.18);
+  position:relative;
+  overflow:hidden;
+}
+
+.developer-tag{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-size:.8rem;
+  margin-bottom:24px;
+}
+
+.developer-box h2{
+  font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1;
+  margin-bottom:25px;
+}
+
+.developer-box p{
+  color:#b0b0b0;
+  max-width:600px;
+  margin:0 auto 35px;
+  line-height:1.9;
+}
+
+.project-image{
+  width:100%;
+  aspect-ratio:16/8;
+  overflow:hidden;
+}
+
+.project-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:1s;
+}
+
+.project:hover .project-image img{
+  transform:scale(1.04);
+}
+
+.project-content{
+  padding:40px;
+}
+
+.project-tag{
+  color:var(--gold);
+  font-size:.85rem;
+  margin-bottom:12px;
+}
+
+.project-content h3{
+  font-size:2rem;
+  margin-bottom:18px;
+}
+
+.project-content p{
+  color:#a8a8a8;
+  line-height:1.8;
+}
+
+/* WHY */
+
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  margin-top:50px;
+}
+.why-card{
+  background:#101010;
+  border:1px solid rgba(255,255,255,.05);
+  padding:30px;
+  border-radius:24px;
+  transition: .4s cubic-bezier(0.19, 1, 0.22, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.why-card:hover{
+  transform: translateY(-8px);
+  border-color: rgba(212,175,55,.3);
+  box-shadow: 
+    0 15px 40px rgba(0,0,0,0.5),
+    0 0 20px rgba(212,175,55,0.1);
+}
+
+.why-card::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(212,175,55,0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.why-card:hover::before{
+  opacity: 1;
+}
+
+.why-card h3{
+...
+  margin-bottom:14px;
+}
+
+.why-card p{
+  color:#a9a9a9;
+  line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+
+.contact-label{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-size:.8rem;
+  margin-bottom:20px;
+}
+
+.contact-cards{
+  margin-top:40px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact-card{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:24px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.02);
+  transition:.35s;
+  color:white;
+}
+
+.contact-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(212,175,55,.25);
+}
+
+.contact-icon{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(212,175,55,.08);
+  color:var(--gold);
+  font-weight:700;
+}
+
+.contact-card span{
+  color:#9e9e9e;
+  font-size:.85rem;
+}
+
+.contact-card h4{
+  margin-top:5px;
+}
+
+.contact-right{
+  background:#0d0d0d;
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:28px;
+  padding:40px;
+}
+
+.full-btn{
+  width:100%;
+  justify-content:center;
+}
+
+.contact-form{
+  display:grid;
+  gap:20px;
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+}
+
+.form-group label{
+  margin-bottom:10px;
+  color:#d5d5d5;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+  background:#111;
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;
+  padding:16px;
+  color:white;
+  font-family:inherit;
+}
+
+.form-group textarea{
+  resize:vertical;
+  min-height:160px;
+}
+
+.form-status{
+  margin-top:15px;
+  color:#d4af37;
+}
+
+@media(max-width:980px){
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* FOOTER */
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(255,255,255,.06);
+  color:#888;
+  text-align:center;
+}
+
+/* ── REFINED CUSTOM CURSOR ── */
+#cursor {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .3s cubic-bezier(0.19, 1, 0.22, 1), height .3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+#cursor-ring {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .4s cubic-bezier(0.19, 1, 0.22, 1), height .4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+body.hovering #cursor { width: 40px; height: 40px; background: rgba(212, 175, 55, 0.1); }
+body.hovering #cursor-ring { width: 60px; height: 60px; border-color: var(--gold); }
+
+/* MOBILE */
+
+@media(max-width:980px){
+
+  .hero-grid,
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .mockup{
+    transform:none;
+  }
+
+  .hero{
+    padding-top:140px;
+  }
+
+  .hero h1{
+    font-size:4rem;
+  }
+
+  .nav-links{
+    gap:18px;
+  }
+}
+
+@media(max-width:700px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-inner{
+    flex-direction:column;
+    height:auto;
+    padding:20px 0;
+    gap:18px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  section{
+    padding:90px 0;
+  }
+
+  .contact-box{
+    padding:28px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <div class="container nav-inner">
+
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 256 165" xmlns="http://www.w3.org/2000/svg">
+          <path d="M240.4,72.5l-25.9,76.1h-39.3c0-9.8-7.4-17.1-17.7-17.1h-61c0,0-13.9-47.2-21.3-59.2C70.4,64.5,63,59.6,53.3,59.6l0,0
+          c-15,0-26.3,12.4-34.5,30.3C8.8,111.7,3.1,137.6,2,163h217.5c3.1,0,5.9-2,6.9-5L254,77.1L240.4,72.5z M128,34.6
+          c0,18-14.6,32.6-32.6,32.6c-18,0-32.6-14.6-32.6-32.6C62.8,16.6,77.4,2,95.4,2c2.1,0,4.1,0.2,6,0.6L94,18.5c-0.3,0-0.7-0.1-1-0.1
+          c-7.6,0-13.8,6.2-13.8,13.8S85.4,46,93,46s13.8-6.2,13.8-13.8c0-3.7-1.5-7.1-3.9-9.6l7.9-16.8C121,11.4,128,22.2,128,34.6z"/>
+        </svg>
+      </div>
+      PVK<span>.</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-cta-wrap">
+      <div class="nav-socials">
+      </div>
+      <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Get a Quote</a>
+    </div>
+
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="gold-glow" style="top:-200px;left:-150px;"></div>
+<div class="gold-glow" style="bottom:-250px;right:-200px;"></div>
+
+<div class="container hero-grid">
+
+<div>
+
+<div class="badge">
+  <div class="badge-dot"></div>
+  Currently Available For Freelance Projects
+</div>
+
+<h1>
+  High-End Websites
+  <span>That Grow Businesses.</span>
+</h1>
+
+<p>
+  I design and develop premium websites focused on trust,
+  responsiveness, and business growth.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#projects" class="btn btn-primary">
+  View Projects
+</a>
+
+<a href="#contact" class="btn btn-secondary">
+  Start a Project
+</a>
+
+</div>
+
+</div>
+
+<div class="mockup-wrap">
+
+<div class="mockup-glow"></div>
+
+<div class="mockup">
+
+<div class="mockup-top">
+  <div class="mockup-dot"></div>
+  <div class="mockup-dot"></div>
+  <div class="mockup-dot"></div>
+</div>
+
+<div class="mockup-preview">
+  <img src="public/hero-preview.png" alt="Homepage Preview">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title">
+  About Me
+</h2>
+
+<p class="section-sub">
+  Frontend Developer & UI-Focused Web Designer building modern,
+  responsive websites for businesses, creators, and brands.
+</p>
+
+<div class="about-grid">
+
+<div class="about-image">
+  <img src="public/pfp.jpg" alt="PVK">
+</div>
+
+<div class="about-content">
+
+<p>
+  I focus on creating visually polished websites that combine
+  modern design, responsiveness, and clean frontend development.
+</p>
+
+<p>
+  My work prioritizes strong user experience, mobile-first layouts,
+  fast performance, and professional visual presentation.
+</p>
+
+<p>
+  Whether you need a brand new website or a redesign for an
+  outdated one, I build flexible solutions that work within
+  different business budgets.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<div class="container" style="position:relative;">
+
+<div class="section-glow" style="top:0;right:0;"></div>
+
+<h2 class="section-title">
+  Solutions For Every Business
+</h2>
+
+<p class="section-sub">
+  Modern websites designed to improve visibility, trust,
+  and customer engagement.
+</p>
+
+<div class="services-grid">
+
+<div class="service-card reveal">
+  <div class="service-icon">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+      <path d="M8 20h8"></path>
+    </svg>
+  </div>
+  <h3>Business Websites</h3>
+  <p>
+    Modern business-focused websites designed to build trust
+    and improve online presence.
+  </p>
+</div>
+
+<div class="service-card reveal">
+  <div class="service-icon">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+    </svg>
+  </div>
+  <h3>Portfolio Websites</h3>
+  <p>
+    Premium personal and creative portfolio websites with
+    polished visual presentation.
+  </p>
+</div>
+
+<div class="service-card reveal">
+  <div class="service-icon">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+    </svg>
+  </div>
+  <h3>Landing Pages</h3>
+  <p>
+    Conversion-focused landing pages optimized for products,
+    campaigns, and lead generation.
+  </p>
+</div>
+
+<div class="service-card reveal">
+  <div class="service-icon">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path d="M23 4v6h-6M1 20v-6h6"></path>
+      <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"></path>
+    </svg>
+  </div>
+  <h3>Website Redesigns</h3>
+  <p>
+    Already have a website that feels outdated or unprofessional?
+    I redesign existing websites with modern UI and better
+    responsiveness at affordable pricing.
+  </p>
+</div>
+
+<div class="service-card reveal">
+  <div class="service-icon">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+      <line x1="12" y1="18" x2="12.01" y2="18"></line>
+    </svg>
+  </div>
+  <h3>Responsive Mobile-First Design</h3>
+  <p>
+    Websites optimized for phones, tablets, laptops,
+    and all modern screen sizes.
+  </p>
+</div>
+
+<div class="service-card reveal">
+  <div class="service-icon">
+    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path>
+    </svg>
+  </div>
+  <h3>Backend Integration</h3>
+  <p>
+    Need forms, APIs, or dynamic functionality?
+    Backend integrations can also be included based on requirements.
+  </p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section id="process">
+
+<div class="container" style="position:relative;">
+
+<div class="section-glow" style="left:0;top:100px;"></div>
+
+<h2 class="section-title">The Process</h2>
+
+<p class="section-sub">
+Simple, transparent, and client-friendly.
+</p>
+
+<div class="process-line"></div>
+
+<div class="process-grid">
+
+<div class="process-step reveal">
+<div class="step-number">01</div>
+<h3>Discussion</h3>
+<p>
+We start with a conversation about your business, goals, and vision.
+</p>
+</div>
+
+<div class="process-step reveal">
+<div class="step-number">02</div>
+<h3>Design & Build</h3>
+<p>
+I design and develop your website with focus on branding, responsiveness, and premium UI.
+</p>
+</div>
+
+<div class="process-step reveal">
+<div class="step-number">03</div>
+<h3>Launch & Support</h3>
+<p>
+Your website goes live with testing across devices and ongoing support.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container">
+
+<h2 class="section-title">
+  Featured Projects
+</h2>
+
+<p class="section-sub">
+  A selection of projects focused on modern UI,
+  responsiveness, and premium frontend experiences.
+</p>
+
+<div class="projects-grid">
+
+<div class="project">
+
+<div class="project-image">
+  <img src="public/circuit-chronicles.png" alt="Circuit Chronicles">
+</div>
+
+<div class="project-content">
+
+<div class="project-tag">
+  LIVE PROJECT
+</div>
+
+<h3>
+  Circuit Chronicles
+</h3>
+
+<p>
+  A modern frontend-focused project with clean layouts,
+  smooth interactions, and responsive design.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://circuitchronicles.streamlit.app/" class="btn btn-primary">
+  Live Preview
+</a>
+
+<a href="https://circuitchronicles.streamlit.app/" class="btn btn-secondary">
+  View Details
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="project">
+
+<div class="project-image">
+  <img src="public/portfolio-preview.png" alt="Portfolio">
+</div>
+
+<div class="project-content">
+
+<div class="project-tag">
+  ACTIVE PROJECT
+</div>
+
+<h3>
+  PVK Portfolio
+</h3>
+
+<p>
+  A premium freelance portfolio focused on business conversion,
+  strong visual hierarchy, and cinematic frontend presentation.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://pvk96.in" class="btn btn-primary">
+  Visit Site
+</a>
+
+<a href="#contact" class="btn btn-secondary">
+  Start a Project
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DEVELOPER WORK -->
+
+<section id="developer-work">
+
+<div class="container" style="position:relative;">
+
+<div class="section-glow" style="left:50%;transform:translateX(-50%);"></div>
+
+<div class="developer-box reveal">
+
+<div class="developer-tag">
+Developer Work
+</div>
+
+<h2>
+Interested in Technical Projects?
+</h2>
+
+<p>
+Linux projects, GitHub repositories, system tools, and developer-focused work live at my technical portfolio.
+</p>
+
+<a href="https://pvk96.in" target="_blank" class="btn btn-primary">
+Explore Technical Portfolio
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHY WORK WITH ME -->
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+  Why Work With Me
+</h2>
+
+<p class="section-sub">
+  Focused on creating clean, responsive, and business-oriented websites.
+</p>
+
+<div class="why-grid">
+
+<div class="why-card">
+  <h3>Premium UI Focus</h3>
+  <p>
+    Modern visuals designed to build trust and improve user experience.
+  </p>
+</div>
+
+<div class="why-card">
+  <h3>Mobile-First Design</h3>
+  <p>
+    Optimized layouts that work smoothly across all screen sizes.
+  </p>
+</div>
+
+<div class="why-card">
+  <h3>Flexible Budgets</h3>
+  <p>
+    Solutions tailored for different business requirements and budgets.
+  </p>
+</div>
+
+<div class="why-card">
+  <h3>Backend Integration</h3>
+  <p>
+    Forms, APIs, and dynamic features available when needed.
+  </p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+<div class="contact-grid">
+
+<div class="contact-left reveal">
+
+<div class="contact-label">
+Let's Work Together
+</div>
+
+<h2 class="section-title">
+Let's Build Your Website
+</h2>
+
+<p class="section-sub">
+Have a project in mind? Reach out via WhatsApp, email, or the form.
+</p>
+
+<div class="contact-cards">
+
+<a href="https://wa.me/919112345699" class="contact-card">
+<div class="contact-icon">W</div>
+<div>
+<span>WhatsApp</span>
+<h4>+91 9112345699</h4>
+</div>
+</a>
+
+<a href="mailto:praneethvarmakopperla@gmail.com" class="contact-card">
+<div class="contact-icon">@</div>
+<div>
+<span>Email</span>
+<h4>praneethvarmakopperla@gmail.com</h4>
+</div>
+</a>
+
+<a href="https://linkedin.com/in/praneeth-varma-kopperla" target="_blank" class="contact-card">
+<div class="contact-icon">in</div>
+<div>
+<span>LinkedIn</span>
+<h4>Connect Professionally</h4>
+</div>
+</a>
+
+</div>
+
+</div>
+
+<div class="contact-right reveal">
+
+<form
+  class="contact-form"
+  action="https://formspree.io/f/mojbjvqj"
+  method="POST"
+  id="contactForm"
+>
+
+<input type="hidden" name="_subject" value="New Portfolio Inquiry">
+<input type="hidden" name="_captcha" value="false">
+
+<div class="form-group">
+<label>Your Name</label>
+<input type="text" name="name" required>
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" name="phone" required>
+</div>
+
+<div class="form-group">
+<label>Project Type</label>
+<select name="project">
+<option>Business Website</option>
+<option>Portfolio Website</option>
+<option>Landing Page</option>
+<option>Website Redesign</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Tell Me About Your Project</label>
+<textarea name="message" required></textarea>
+</div>
+
+<button type="submit" class="btn btn-primary full-btn">
+Send Message
+</button>
+
+<div class="form-status" id="formStatus"></div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+PVK — Freelance Web Developer
+
+<br><br>
+
+Frontend Developer & UI-Focused Web Designer
+
+</div>
+
+</footer>
+
+<div class="floating-particle p1"></div>
+<div class="floating-particle p2"></div>
+<div class="floating-particle p3"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<script>
+
+// ── CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+if (window.innerWidth > 900) {
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  })();
+  document.querySelectorAll('a, button, .service-card, .project, .contact-card, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+  });
+} else {
+  cursor.style.display = 'none';
+  ring.style.display = 'none';
+}
+
+gsap.registerPlugin(ScrollTrigger);
+
+// REVEALS
+
+gsap.utils.toArray('.reveal').forEach((el)=>{
+
+  gsap.from(el,{
+    opacity:0,
+    y:50,
+    duration:1,
+    ease:'power3.out',
+    scrollTrigger:{
+      trigger:el,
+      start:'top 85%'
+    }
+  });
+
+});
+
+// HERO MOCKUP INTERACTION
+
+const mockup = document.querySelector('.mockup');
+
+if (mockup && window.innerWidth > 900) {
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX - window.innerWidth / 2) / 18;
+    const y = (e.clientY - window.innerHeight / 2) / 18;
+    gsap.to(mockup, {
+      rotationY: -25 + x,
+      rotationX: 15 - y,
+      duration: 0.35,
+      ease: 'power2.out'
+    });
+  });
+}
+
+// FLOATING HERO
+
+gsap.to('.mockup',{
+  y:15,
+  duration:3,
+  repeat:-1,
+  yoyo:true,
+  ease:'sine.inOut'
+});
+
+// ── SCROLL PROGRESS
+const progressBar = document.getElementById('navProgress');
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  progressBar.style.width = scrolled + "%";
+});
+
+const form = document.getElementById('contactForm');
+const statusText = document.getElementById('formStatus');
+
+form.addEventListener('submit', async function(e){
+
+  e.preventDefault();
+
+  statusText.innerHTML = "Sending inquiry...";
+
+  const data = new FormData(form);
+
+  const response = await fetch(form.action,{
+    method:'POST',
+    body:data,
+    headers:{
+      'Accept':'application/json'
+    }
+  });
+
+  if(response.ok){
+    statusText.innerHTML = "Inquiry sent successfully.";
+    form.reset();
+  } else {
+    statusText.innerHTML = "Something went wrong. Please try again.";
+  }
+
+});
+
+</script>
+
+</body>
+</html>
